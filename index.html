@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9bdcff">
+  <title>Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      color-scheme: light;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-synthesis: none;
+    }
+
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    html { min-height: 100%; }
+    body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-y: auto; }
+
+    .welcome-screen {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      overflow: hidden;
+      background-color: #568e67;
+      background-image: linear-gradient(180deg, #102c3c1c 0%, #102c3c00 42%, #071b1740 100%),
+        url("https://images.unsplash.com/photo-1717994007487-6bbbf1479981?auto=format&fit=crop&w=2400&q=85");
+      background-size: cover;
+      background-position: center 56%;
+    }
+
+    .sky, .field { position: absolute; inset: 0; pointer-events: none; }
+    .sky { overflow: hidden; }
+    .sun, .cloud, .field { display: none; }
+
+    .content {
+      z-index: 2;
+      width: min(100% - 36px, 980px);
+      margin-top: -2vh;
+      text-align: center;
+      color: #12314a;
+      text-shadow: 0 1px 14px #ffffff66;
+    }
+    .page-stage { position: absolute; z-index: 1; inset: 0; overflow: hidden; }
+    .view {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      transform: translateX(105%);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform .68s cubic-bezier(.22,.75,.25,1), opacity .36s ease, visibility 0s linear .68s;
+    }
+    .view.is-active {
+      z-index: 2;
+      transform: translateX(0);
+      opacity: 1;
+      visibility: visible;
+      transition: transform .68s cubic-bezier(.22,.75,.25,1), opacity .36s ease;
+    }
+    .view[aria-hidden="true"] { pointer-events: none; }
+
+    .paw-cursor { position: fixed; z-index: 30; top: 0; left: 0; width: 42px; height: 42px; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 3px 3px #1c302a77); }
+    .paw-cursor svg { display: block; width: 100%; height: 100%; }
+    .paw-cursor.is-visible { opacity: 1; }
+    .paw-cursor.is-clicking { animation: paw-tap .44s ease-out; }
+    .paw-cursor::after { content: ""; position: absolute; inset: -5px; border: 2px solid #e988a2; border-radius: 50%; opacity: 0; transform: scale(.65); }
+    .paw-cursor.is-clicking::after { animation: paw-ripple .44s ease-out; }
+    @keyframes paw-tap { 0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0); } 36% { transform: translate(-50%, -50%) scale(.72) rotate(-14deg); } 72% { transform: translate(-50%, -50%) scale(1.15) rotate(5deg); } }
+    @keyframes paw-ripple { 0% { opacity: .75; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.6); } }
+    body.custom-cursor-enabled, body.custom-cursor-enabled * { cursor: none !important; }
+
+    .eyebrow { margin: 0 0 8px; color: #255b70; font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(3.5rem, 10vw, 7rem); line-height: .98; letter-spacing: -.065em; font-weight: 750; }
+    .intro { margin: 17px 0 36px; font-size: clamp(1rem, 2vw, 1.2rem); color: #24495d; }
+    .menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(12px, 2vw, 22px); width: min(100%, 760px); margin: 0 auto; }
+    .menu button, .menu a {
+      min-width: 0;
+      min-height: clamp(82px, 14vh, 112px);
+      padding: clamp(12px, 2vw, 20px);
+      border: 1px solid #ffffff9c;
+      border-radius: 23px;
+      color: #15334b;
+      background: linear-gradient(145deg, #ffffff8c, #e7f8ff40);
+      box-shadow: inset 0 1px 0 #ffffffc9, 0 12px 30px #174b6033;
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      backdrop-filter: blur(22px) saturate(165%);
+      font: inherit;
+      font-size: clamp(.86rem, 1.35vw, 1.15rem);
+      font-weight: 650;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .menu a { display: grid; place-items: center; color: #15334b; text-align: center; text-decoration: none; }
+    .menu .menu-link-wide { grid-column: 1 / -1; min-height: clamp(72px, 11vh, 92px); }
+    .menu button:hover, .menu button:focus-visible, .menu a:hover, .menu a:focus-visible {
+      transform: translateY(-5px);
+      background: #ffffffb8;
+      box-shadow: inset 0 1px 0 #fff, 0 18px 34px #174b6044;
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
+    .menu button:active, .menu a:active { transform: translateY(-1px) scale(.98); }
+
+    .bubble-layer, .confetti-layer { position: absolute; inset: 0; overflow: hidden; }
+    .confetti {
+      position: absolute;
+      top: -18px;
+      left: var(--left);
+      width: var(--width);
+      height: var(--height);
+      border: 1px solid #ffffff59;
+      border-radius: 1px;
+      background: linear-gradient(135deg, #ffffff55 0 14%, transparent 19% 72%, #00000020 78%), var(--color);
+      box-shadow: 1px 3px 4px #132c3840;
+      opacity: 0;
+      transform: rotate(var(--turn));
+      animation: confetti-fall var(--duration) linear var(--delay) infinite;
+    }
+    @keyframes confetti-fall {
+      0% { transform: translate3d(0, -3vh, 0) rotate(var(--turn)); opacity: 0; }
+      8% { opacity: .9; }
+      92% { opacity: .82; }
+      100% { transform: translate3d(var(--sway), 110vh, 0) rotate(calc(var(--turn) + 680deg)); opacity: 0; }
+    }
+    .bubble {
+      position: absolute;
+      bottom: -70px;
+      width: var(--size);
+      height: var(--size);
+      border: 1px solid #ffffff9e;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #ffffffa8 0 5%, #ffffff18 24%, #8df4ff24 60%, #ffffff13 100%);
+      box-shadow: inset -5px -6px 12px #ffffff2c, inset 3px 3px 8px #ffffff69, 0 0 16px #c4f9ff35;
+      animation: rise var(--duration) linear var(--delay) infinite;
+    }
+    .bubble::after { content: ""; position: absolute; top: 18%; left: 23%; width: 20%; height: 10%; border-radius: 50%; background: #fff9; transform: rotate(-35deg); }
+    @keyframes rise {
+      0% { transform: translate3d(0, 0, 0) scale(.7); opacity: 0; }
+      12% { opacity: .76; }
+      85% { opacity: .56; }
+      100% { transform: translate3d(var(--drift), -115vh, 0) scale(1.12); opacity: 0; }
+    }
+
+    @media (max-width: 800px) {
+      body { overflow: auto; }
+      .welcome-screen { min-height: 100svh; padding: 54px 0 32px; }
+      .content { margin: 0; }
+      .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; gap: 12px; }
+      .menu button, .menu a { min-width: 0; min-height: clamp(76px, 12svh, 100px); }
+      .menu .menu-link-wide { min-height: 68px; }
+      .view { padding: 20px; }
+    }
+    @media (max-width: 380px) { .menu { gap: 10px; } .menu button, .menu a { padding: 14px 10px; } }
+    @media (pointer: coarse) { .paw-cursor { display: none; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="welcome-screen">
+    <div class="sky" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud cloud-one"><i></i><i></i><i></i></div>
+      <div class="cloud cloud-two"><i></i><i></i><i></i></div>
+      <div class="confetti-layer"></div>
+      <div class="bubble-layer"></div>
+    </div>
+    <div class="field" aria-hidden="true"><div class="grass"></div></div>
+    <div class="page-stage">
+      <section class="view home-view is-active" data-view="home" aria-labelledby="welcome-title" aria-hidden="false">
+        <div class="content">
+          <p class="eyebrow">A little place to explore</p>
+          <h1 id="welcome-title">Welcome</h1>
+          <p class="intro">Choose a section to get started.</p>
+          <nav class="menu" aria-label="Main menu">
+            <a class="menu-link" href="biodata.html">Tugas 1. Biodata</a>
+            <a class="menu-link" href="formulir-cv.html">Tugas 2. Formulir CV</a>
+            <a class="menu-link" href="ovo.html">Tugas 3. Survei Kepuasan Apk Ovo</a>
+            <a class="menu-link" href="tugas-4.html">Tugas 4.</a>
+            <a class="menu-link menu-link-wide" href="tugas-akhir.html">Tugas Akhir Kelompok 1</a>
+          </nav>
+        </div>
+      </section>
+    </div>
+    <div class="paw-cursor" aria-hidden="true">
+      <svg viewBox="0 0 48 48" focusable="false">
+        <ellipse cx="12" cy="18" rx="5.2" ry="6.8" fill="#fffdf8" stroke="#304239" stroke-width="1.5" transform="rotate(-24 12 18)"/>
+        <ellipse cx="21" cy="11.5" rx="5.1" ry="6.8" fill="#fffdf8" stroke="#304239" stroke-width="1.5" transform="rotate(-8 21 11.5)"/>
+        <ellipse cx="30" cy="12.5" rx="5.1" ry="6.8" fill="#fffdf8" stroke="#304239" stroke-width="1.5" transform="rotate(12 30 12.5)"/>
+        <ellipse cx="38" cy="20" rx="5.2" ry="6.8" fill="#fffdf8" stroke="#304239" stroke-width="1.5" transform="rotate(28 38 20)"/>
+        <path d="M24 20c-4.7 0-7.5 4.7-10.1 8.2-3.2 4.2-2.6 9.5 2 11.2 2.8 1 5.2-.7 8.1-.7 3.1 0 5.7 1.8 8.5.5 4.3-2 4.6-7.1 1.3-11.2C31.4 24.5 28.6 20 24 20Z" fill="#fffdf8" stroke="#304239" stroke-width="1.5"/>
+        <path d="M24 25.5c-2.1 0-3.5 1.6-3.5 3.2 0 1.9 2 3.3 3.5 4.2 1.5-.9 3.5-2.3 3.5-4.2 0-1.6-1.4-3.2-3.5-3.2Z" fill="#d9e1d9" stroke="#304239" stroke-width=".7"/>
+      </svg>
+    </div>
+  </main>
+
+  <script>
+    const bubbleLayer = document.querySelector(".bubble-layer");
+    const confettiLayer = document.querySelector(".confetti-layer");
+    const pawCursor = document.querySelector(".paw-cursor");
+
+    if (window.matchMedia("(pointer: fine)").matches && pawCursor) {
+      document.body.classList.add("custom-cursor-enabled");
+      window.addEventListener("pointermove", (event) => {
+        pawCursor.style.left = `${event.clientX}px`;
+        pawCursor.style.top = `${event.clientY}px`;
+        pawCursor.classList.add("is-visible");
+      });
+      window.addEventListener("pointerdown", () => {
+        pawCursor.classList.remove("is-clicking");
+        void pawCursor.offsetWidth;
+        pawCursor.classList.add("is-clicking");
+      });
+      pawCursor.addEventListener("animationend", (event) => {
+        if (event.animationName === "paw-tap") pawCursor.classList.remove("is-clicking");
+      });
+      window.addEventListener("blur", () => pawCursor.classList.remove("is-visible"));
+      window.addEventListener("focus", () => pawCursor.classList.add("is-visible"));
+    }
+
+    if (bubbleLayer) {
+      for (let i = 0; i < 22; i += 1) {
+        const bubble = document.createElement("span");
+        bubble.className = "bubble";
+        bubble.setAttribute("aria-hidden", "true");
+        bubble.style.left = `${Math.random() * 100}%`;
+        bubble.style.setProperty("--size", `${12 + Math.random() * 34}px`);
+        bubble.style.setProperty("--duration", `${11 + Math.random() * 15}s`);
+        bubble.style.setProperty("--delay", `${-Math.random() * 24}s`);
+        bubble.style.setProperty("--drift", `${-65 + Math.random() * 130}px`);
+        bubbleLayer.append(bubble);
+      }
+    }
+
+    const confettiColors = ["#fff0a8", "#ffffff", "#ffd2d9", "#c8f5ec", "#d8d1ff", "#ffd6a1"];
+    if (confettiLayer) {
+      for (let i = 0; i < 48; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.setAttribute("aria-hidden", "true");
+        piece.style.setProperty("--left", `${Math.random() * 100}%`);
+        piece.style.setProperty("--width", `${4 + Math.random() * 5}px`);
+        piece.style.setProperty("--height", `${7 + Math.random() * 8}px`);
+        piece.style.setProperty("--color", confettiColors[Math.floor(Math.random() * confettiColors.length)]);
+        piece.style.setProperty("--duration", `${8 + Math.random() * 12}s`);
+        piece.style.setProperty("--delay", `${-Math.random() * 20}s`);
+        piece.style.setProperty("--turn", `${Math.random() * 360}deg`);
+        piece.style.setProperty("--sway", `${-80 + Math.random() * 160}px`);
+        confettiLayer.append(piece);
+      }
+    }
+  </script>
+</body>
+</html>
