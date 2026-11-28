@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Keuangan KUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hijau-tua:#134e37;
+  --hijau:#1f7a56;
+  --hijau-cerah:#2fa877;
+  --hijau-muda:#e3f6eb;
+  --mint:#cbeedb;
+  --kertas:#f4fbf7;
+  --garis:#cde7d8;
+  --teks:#173126;
+  --redam:#4f7061;
+  --aksen:#68d391;
+  --putih:#ffffff;
+  --bayangan:0 10px 28px -8px rgba(19, 78, 55, 0.10);
+  --w:275px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--kertas);
+  color:var(--teks);
+  line-height:1.6;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hijau-cerah);outline-offset:2px}
+
+/* Sidebar Hijauan Muda */
+.side{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:var(--w);
+  background:linear-gradient(180deg, #dff5e8 0%, #cceee0 100%);
+  border-right:1px solid var(--garis);
+  color:var(--hijau-tua);
+  overflow-y:auto;
+  z-index:40;
+  padding:22px 14px 28px;
+  transition:transform .25s ease;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 10px 18px;
+  border-bottom:1px solid rgba(19, 78, 55, .12);
+  margin-bottom:14px;
+}
+.brand-icon{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:linear-gradient(135deg, var(--hijau), var(--hijau-cerah));
+  color:#fff;
+  font-weight:800;
+  font-size:15px;
+  box-shadow:0 6px 14px rgba(31, 122, 86, .25);
+  flex-shrink:0;
+}
+.brand span{
+  font-weight:800;
+  color:var(--hijau-tua);
+  font-size:16px;
+  line-height:1.25;
+}
+.brand small{
+  display:block;
+  font-weight:500;
+  font-size:12px;
+  color:var(--redam);
+  margin-top:2px;
+}
+.side h2{
+  font-size:11.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--redam);
+  padding:14px 12px 6px;
+}
+.side a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 13px;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  color:var(--hijau-tua);
+  margin-bottom:4px;
+  transition:all .18s ease;
+}
+.side a:hover{
+  background:rgba(255, 255, 255, .65);
+  transform:translateX(2px);
+}
+.side a[aria-current="page"]{
+  background:linear-gradient(135deg, var(--hijau), var(--hijau-cerah));
+  color:#fff;
+  font-weight:700;
+  box-shadow:0 6px 16px rgba(31, 122, 86, .22);
+}
+.side a .dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--hijau-cerah);
+  flex-shrink:0;
+}
+.side a[aria-current="page"] .dot{
+  background:#fff;
+}
+
+.burger{
+  display:none;
+  position:fixed;
+  top:12px;
+  left:12px;
+  z-index:50;
+  width:44px;
+  height:44px;
+  border:1px solid var(--garis);
+  border-radius:12px;
+  background:var(--hijau);
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:var(--bayangan);
+}
+.scrim{display:none}
+
+/* Konten Utama */
+main{
+  margin-left:var(--w);
+  padding:32px clamp(18px, 4vw, 48px) 64px;
+  max-width:1200px;
+  animation:fadeUp .28s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+  background:linear-gradient(135deg, #d7f4e4 0%, #eefaf3 55%, #c8eed9 100%);
+  border:1px solid var(--garis);
+  border-radius:18px;
+  padding:28px clamp(20px, 3.5vw, 34px);
+  margin-bottom:24px;
+  box-shadow:var(--bayangan);
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(47, 168, 119, .18), transparent 70%);
+  top:-60px;
+  right:-40px;
+  pointer-events:none;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--putih);
+  color:var(--hijau);
+  border:1px solid var(--garis);
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.hero h1{
+  font-size:clamp(24px, 3.2vw, 32px);
+  color:var(--hijau-tua);
+  line-height:1.2;
+  margin-bottom:8px;
+  font-weight:800;
+}
+.hero p{
+  color:var(--redam);
+  max-width:72ch;
+  font-size:14.5px;
+}
+
+/* Tombol Aksi */
+.aksi{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:0 0 24px;
+}
+.tombol{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 18px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:13.5px;
+  text-decoration:none;
+  border:1.5px solid var(--hijau);
+  color:var(--hijau);
+  background:var(--putih);
+  transition:all .18s ease;
+}
+.tombol:hover{
+  background:var(--hijau-muda);
+  transform:translateY(-1px);
+}
+.tombol.utama{
+  background:linear-gradient(135deg, var(--hijau), var(--hijau-cerah));
+  border-color:transparent;
+  color:#fff;
+  box-shadow:0 6px 16px rgba(31, 122, 86, .22);
+}
+.tombol.utama:hover{
+  filter:brightness(1.05);
+}
+.tombol.mati{
+  border-style:dashed;
+  border-color:var(--garis);
+  color:var(--redam);
+  background:#f8fcfa;
+  pointer-events:none;
+}
+
+/* Kartu */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+  gap:18px;
+  margin-bottom:26px;
+}
+.card{
+  background:var(--putih);
+  border:1px solid var(--garis);
+  border-radius:14px;
+  padding:20px;
+  box-shadow:var(--bayangan);
+  transition:transform .2s ease, border-color .2s ease;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card:hover{
+  transform:translateY(-3px);
+  border-color:var(--hijau-cerah);
+}
+.card-tag{
+  display:inline-block;
+  width:fit-content;
+  background:var(--hijau-muda);
+  color:var(--hijau);
+  font-size:11.5px;
+  font-weight:700;
+  padding:3px 10px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+.card strong{
+  color:var(--hijau-tua);
+  font-size:17px;
+  display:block;
+  margin-bottom:6px;
+}
+.card p{
+  font-size:13.5px;
+  color:var(--redam);
+  margin-bottom:14px;
+}
+.card-link{
+  font-size:13px;
+  font-weight:700;
+  color:var(--hijau);
+  text-decoration:none;
+}
+.card-link:hover{text-decoration:underline}
+
+/* Alur Sistem */
+.blok{margin-bottom:26px}
+.blok h3{
+  font-size:16px;
+  font-weight:700;
+  color:var(--hijau-tua);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.alur{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  background:var(--putih);
+  border:1px solid var(--garis);
+  padding:18px;
+  border-radius:14px;
+  box-shadow:var(--bayangan);
+  font-size:13.5px;
+}
+.alur span{
+  background:var(--hijau-muda);
+  color:var(--hijau-tua);
+  border:1px solid var(--mint);
+  font-weight:600;
+  padding:7px 14px;
+  border-radius:9px;
+}
+.alur b{color:var(--hijau-cerah);font-size:16px}
+
+/* Frame & Embed */
+.frame{
+  border:1px solid var(--garis);
+  background:var(--putih);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:var(--bayangan);
+}
+.frame iframe{
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+}
+.frame-bar{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px 16px;
+  background:var(--hijau-muda);
+  border-bottom:1px solid var(--garis);
+  font-size:13px;
+}
+.frame-bar strong{color:var(--hijau-tua)}
+.frame-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-mini{
+  padding:6px 12px;
+  border-radius:8px;
+  border:1px solid var(--hijau);
+  background:var(--putih);
+  color:var(--hijau);
+  font-family:inherit;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  text-decoration:none;
+  transition:all .15s ease;
+}
+.btn-mini:hover{
+  background:var(--hijau);
+  color:#fff;
+}
+.frame-note{
+  font-size:12px;
+  color:var(--redam);
+  padding:10px 16px;
+  background:#f8fcfa;
+  border-top:1px solid var(--garis);
+}
+
+.kosong{
+  display:grid;
+  place-items:center;
+  text-align:center;
+  gap:8px;
+  padding:32px 20px;
+  min-height:190px;
+  background:repeating-linear-gradient(135deg, var(--hijau-muda) 0 12px, #f2fbf6 12px 24px);
+  color:var(--redam);
+  font-size:13.5px;
+}
+.kosong strong{color:var(--hijau-tua);font-size:15px}
+.kosong code{
+  background:var(--putih);
+  padding:2px 8px;
+  border-radius:6px;
+  border:1px solid var(--garis);
+  color:var(--hijau);
+}
+
+/* Tabel */
+.tbl-wrap{
+  overflow-x:auto;
+  background:var(--putih);
+  border:1px solid var(--garis);
+  border-radius:14px;
+  box-shadow:var(--bayangan);
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13.5px;
+  text-align:left;
+}
+th,td{
+  padding:11px 15px;
+  border-bottom:1px solid var(--garis);
+  vertical-align:top;
+}
+th{
+  background:var(--hijau-muda);
+  color:var(--hijau-tua);
+  font-weight:700;
+  white-space:nowrap;
+}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#f8fcfa}
+code{
+  background:var(--hijau-muda);
+  color:var(--hijau-tua);
+  padding:2px 7px;
+  border-radius:6px;
+  font-size:12.5px;
+}
+
+@media (max-width:760px){
+  .side{transform:translateX(-100%);box-shadow:0 0 40px rgba(0,0,0,.2)}
+  body.buka .side{transform:none}
+  body.buka .scrim{display:block;position:fixed;inset:0;background:rgba(19, 78, 55, .35);z-index:30}
+  .burger{display:block}
+  main{margin-left:0;padding-top:72px}
+  .tombol{width:100%}
+}
+</style>
+</head>
+<body>
+<button class="burger" id="burger" aria-label="Buka menu" aria-controls="side" aria-expanded="false">&#9776;</button>
+<div class="scrim" id="scrim"></div>
+<nav class="side" id="side" aria-label="Menu utama"></nav>
+<main id="main" tabindex="-1"></main>
+
+<script>
+const CONFIG = {
+  judulSistem: "Sistem Keuangan KUB",
+  subJudulSistem: "Administrasi & Pelaporan",
+  regulasi: "PERKA BRSDM Nomor 4/PER-BRSDM/2019",
+
+  halaman: [
+    {
+      id: "beranda",
+      grup: "Ringkasan Sistem",
+      judul: "Beranda & Alur Sistem",
+      desc: "Sistem Informasi Administrasi Keuangan Kelompok Usaha Bersama (Kas Kelompok, Iuran Kelompok, dan Simpan Pinjam) terintegrasi dengan Google Form, Google Spreadsheet, dan Looker Studio."
+    },
+    {
+      id: "kas-kelompok",
+      grup: "Modul Keuangan KUB",
+      judul: "1. Kas Kelompok",
+      desc: "Pencatatan arus kas masuk dan kas keluar kelompok secara transparan, rekapitulasi saldo otomatis, serta pemantauan tingkat kepuasan anggota.",
+      aksi: [
+        {
+          label: "Isi Google Form Kas",
+          url: "https://forms.gle/ENdqvg7yuhQo3tJC6",
+          utama: true
+        },
+        {
+          label: "Buka Spreadsheet Kas",
+          url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQgqJOdKx1Tmt--XKSJeIs05J8svbG2mFj_oFuK42ns1UNDNjkyHwFiKAmw6fwG3fGt65A1E47-vjNM/pubhtml?widget=true&headers=false"
+        },
+        {
+          label: "Buka Looker Studio Kas",
+          url: "https://datastudio.google.com/embed/reporting/886f7945-5e71-428f-8125-e7449610a04f/page/LpWEG"
+        },
+        {
+          label: "Isi Form Kepuasan Kas",
+          url: "https://forms.gle/w7WgWA59nxZy6pGZ6"
+        },
+        {
+          label: "Buka Sheet Kepuasan Kas",
+          url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTP2s-iN-BvZ6m4UY7l5G87XeCTjaBTIAewUlrKFwtDVZueELHlrEdzXZwBjdYJLEUlgTOvUxpg0i87/pubhtml?widget=true&headers=false"
+        },
+        {
+          label: "Buka Looker Kepuasan Kas",
+          url: "https://datastudio.google.com/embed/reporting/010ca058-e41c-4022-995a-5c7f646fb9b0/page/kyWEG"
+        }
+      ],
+      formEmbed: "https://forms.gle/ENdqvg7yuhQo3tJC6",
+      sheetEmbed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQgqJOdKx1Tmt--XKSJeIs05J8svbG2mFj_oFuK42ns1UNDNjkyHwFiKAmw6fwG3fGt65A1E47-vjNM/pubhtml?widget=true&headers=false",
+      lookerEmbed: "https://datastudio.google.com/embed/reporting/886f7945-5e71-428f-8125-e7449610a04f/page/LpWEG",
+      kepuasan: {
+        formEmbed: "https://forms.gle/w7WgWA59nxZy6pGZ6",
+        sheetEmbed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTP2s-iN-BvZ6m4UY7l5G87XeCTjaBTIAewUlrKFwtDVZueELHlrEdzXZwBjdYJLEUlgTOvUxpg0i87/pubhtml?widget=true&headers=false",
+        lookerEmbed: "https://datastudio.google.com/embed/reporting/010ca058-e41c-4022-995a-5c7f646fb9b0/page/kyWEG"
+      },
+      kolomStandar: [
+        "Timestamp",
+        "Token & Nama KUB",
+        "Tanggal Transaksi",
+        "Jenis Transaksi (Kas Masuk / Kas Keluar)",
+        "Uraian / Keterangan",
+        "Nominal (Rp)",
+        "Penanggung Jawab / Bendahara"
+      ]
+    },
+    {
+      id: "iuran-kelompok",
+      grup: "Modul Keuangan KUB",
+      judul: "2. Iuran Kelompok",
+      desc: "Pengelolaan iuran rutin anggota KUB (iuran pokok, wajib, maupun sukarela) untuk memantau status pembayaran, rekap dana terkumpul, dan tingkat kepuasan anggota.",
+      aksi: [
+        {
+          label: "Isi Google Form Iuran",
+          url: "https://forms.gle/4vTSVT7mMXhbCb718",
+          utama: true
+        },
+        {
+          label: "Buka Spreadsheet Iuran",
+          url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTb-5ABMx-95whOeLNmMhtKrnj_TC2LbecmKeDHagWiQsl6p6VQ6_YCmO6AiQP7xTqA6uU4S826UcG3/pubhtml?widget=true&headers=false"
+        },
+        {
+          label: "Buka Looker Studio Iuran",
+          url: "https://datastudio.google.com/embed/reporting/194d6a77-0f8c-45ec-952c-3cced2a3a5aa/page/n8WEG"
+        },
+        {
+          label: "Isi Form Kepuasan Iuran",
+          url: "https://forms.gle/Wt45eghPkPhiHqNeA"
+        },
+        {
+          label: "Buka Sheet Kepuasan Iuran",
+          url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTU60ANC64-qpsyN4HQIqJcf0J4aqFq_2WKtrqUs__osxEVvBUyccTzYibwvAZeDg14nnnA-0Jbvgyx/pubhtml?widget=true&headers=false"
+        },
+        {
+          label: "Buka Looker Kepuasan Iuran",
+          url: "https://datastudio.google.com/embed/reporting/11916aec-73f1-45fb-98f3-d8e4b5a90164/page/UFXEG"
+        }
+      ],
+      formEmbed: "https://forms.gle/4vTSVT7mMXhbCb718",
+      sheetEmbed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTb-5ABMx-95whOeLNmMhtKrnj_TC2LbecmKeDHagWiQsl6p6VQ6_YCmO6AiQP7xTqA6uU4S826UcG3/pubhtml?widget=true&headers=false",
+      lookerEmbed: "https://datastudio.google.com/embed/reporting/194d6a77-0f8c-45ec-952c-3cced2a3a5aa/page/n8WEG",
+      kepuasan: {
+        formEmbed: "https://forms.gle/Wt45eghPkPhiHqNeA",
+        sheetEmbed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTU60ANC64-qpsyN4HQIqJcf0J4aqFq_2WKtrqUs__osxEVvBUyccTzYibwvAZeDg14nnnA-0Jbvgyx/pubhtml?widget=true&headers=false",
+        lookerEmbed: "https://datastudio.google.com/embed/reporting/11916aec-73f1-45fb-98f3-d8e4b5a90164/page/UFXEG"
+      },
+      kolomStandar: [
+        "Timestamp",
+        "Token & Nama KUB",
+        "Nama Anggota",
+        "Bulan / Periode Iuran",
+        "Jenis Iuran (Pokok / Wajib / Sukarela)",
+        "Jumlah Bayar (Rp)",
+        "Tanggal Pembayaran & Status"
+      ]
+    },
+    {
+      id: "simpan-pinjam",
+      grup: "Modul Keuangan KUB",
+      judul: "3. Simpan Pinjam",
+      desc: "Pencatatan simpanan anggota serta penyaluran dan angsuran pinjaman modal usaha anggota KUB secara tertib, terukur, dan dilengkapi survei tingkat kepuasan.",
+      aksi: [
+        {
+          label: "Isi Google Form Simpan Pinjam",
+          url: "https://forms.gle/cvrsaMmDjBnNjhKn6",
+          utama: true
+        },
+        {
+          label: "Buka Spreadsheet Simpan Pinjam",
+          url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTkZuPEK4JyEGaP0Y2ewf-P0KH9a3-Y8LHUcdPHwcnpgttMkU1De1xHl5RmXIsyRs-aKCgrMkQwm4Dc/pubhtml?widget=true&headers=false"
+        },
+        {
+          label: "Buka Looker Studio Simpan Pinjam",
+          url: "https://datastudio.google.com/embed/reporting/bce90ae4-0b71-41cd-90c5-602c8ef84c40/page/SZYEG"
+        },
+        {
+          label: "Isi Form Kepuasan Simpan Pinjam",
+          url: "https://forms.gle/CGrMayT26JzucqA89"
+        },
+        {
+          label: "Buka Sheet Kepuasan Simpan Pinjam",
+          url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTP2s-iN-BvZ6m4UY7l5G87XeCTjaBTIAewUlrKFwtDVZueELHlrEdzXZwBjdYJLEUlgTOvUxpg0i87/pubhtml?widget=true&headers=false"
+        },
+        {
+          label: "Buka Looker Kepuasan Simpan Pinjam",
+          url: "https://datastudio.google.com/embed/reporting/05aa47d2-3a33-41b8-a66b-86268406a143/page/qgYEG"
+        }
+      ],
+      formEmbed: "https://forms.gle/cvrsaMmDjBnNjhKn6",
+      sheetEmbed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTkZuPEK4JyEGaP0Y2ewf-P0KH9a3-Y8LHUcdPHwcnpgttMkU1De1xHl5RmXIsyRs-aKCgrMkQwm4Dc/pubhtml?widget=true&headers=false",
+      lookerEmbed: "https://datastudio.google.com/embed/reporting/bce90ae4-0b71-41cd-90c5-602c8ef84c40/page/SZYEG",
+      kepuasan: {
+        formEmbed: "https://forms.gle/CGrMayT26JzucqA89",
+        sheetEmbed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTP2s-iN-BvZ6m4UY7l5G87XeCTjaBTIAewUlrKFwtDVZueELHlrEdzXZwBjdYJLEUlgTOvUxpg0i87/pubhtml?widget=true&headers=false",
+        lookerEmbed: "https://datastudio.google.com/embed/reporting/05aa47d2-3a33-41b8-a66b-86268406a143/page/qgYEG"
+      },
+      kolomStandar: [
+        "Timestamp",
+        "Token & Nama KUB",
+        "Nama Anggota",
+        "Jenis Transaksi (Simpanan / Pinjaman / Angsuran)",
+        "Tanggal Transaksi",
+        "Nominal (Rp)",
+        "Jangka Waktu / Sisa Saldo",
+        "Keterangan"
+      ]
+    }
+  ]
+};
+
+const $ = s => document.querySelector(s);
+const side = $("#side"), main = $("#main");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function buildMenu(){
+  let html = `
+    <div class="brand">
+      <div class="brand-icon">KUB</div>
+      <span>${esc(CONFIG.judulSistem)}<small>${esc(CONFIG.subJudulSistem)}</small></span>
+    </div>`;
+  let g = "";
+  CONFIG.halaman.forEach(h => {
+    if(h.grup !== g){
+      g = h.grup;
+      html += `<h2>${esc(g)}</h2>`;
+    }
+    html += `<a href="#${h.id}" data-id="${h.id}"><span class="dot"></span><span>${esc(h.judul)}</span></a>`;
+  });
+  side.innerHTML = html;
+}
+
+function refreshEmbed(btn){
+  const frame = btn.closest(".frame").querySelector("iframe");
+  if(!frame) return;
+  const url = frame.dataset.src;
+  btn.disabled = true;
+  btn.textContent = "Memuat...";
+  frame.src = "about:blank";
+  setTimeout(() => {
+    frame.src = url;
+    btn.disabled = false;
+    btn.innerHTML = "&#8635; Muat Ulang";
+  }, 150);
+}
+
+function renderFrame(label, url, tinggi, tipe, petunjuk){
+  if(!url){
+    return `<div class="blok"><h3>${esc(label)}</h3>
+      <div class="frame kosong">
+        <strong>Tautan ${esc(label)} belum diisi</strong>
+        <span>${petunjuk || `Tempel URL embed pada variabel <code>CONFIG</code> di dalam kode HTML.`}</span>
+      </div></div>`;
+  }
+
+  const isSheet = tipe === "sheet" || url.includes("/spreadsheets/");
+  const isLooker = tipe === "looker" || url.includes("datastudio.google.com") || url.includes("lookerstudio.google.com");
+  const isForm = tipe === "form" || url.includes("forms.gle") || url.includes("/forms/");
+
+  const barTitle = isSheet
+    ? "Live Google Spreadsheet"
+    : isLooker
+      ? "Dashboard Interaktif Looker Studio"
+      : "Formulir Pengisian Online";
+
+  const sandboxAttr = isLooker
+    ? ` sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"`
+    : "";
+
+  const noteHtml = (isForm && url.includes("forms.gle"))
+    ? `<div class="frame-note">Jika Google Form dari tautan singkat <code>forms.gle</code> tidak muncul di kotak ini, silakan klik tombol <strong>Buka di Tab Baru</strong> di kanan atas kotak.</div>`
+    : "";
+
+  return `<div class="blok"><h3>${esc(label)}</h3>
+    <div class="frame">
+      <div class="frame-bar">
+        <strong>${barTitle}</strong>
+        <div class="frame-actions">
+          <button type="button" class="btn-mini" onclick="refreshEmbed(this)">&#8635; Muat Ulang</button>
+          <a class="btn-mini" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Buka di Tab Baru &#8599;</a>
+        </div>
+      </div>
+      <div style="height:${tinggi}px">
+        <iframe src="${esc(url)}" data-src="${esc(url)}" title="${esc(label)}" loading="lazy" allowfullscreen${sandboxAttr}></iframe>
+      </div>
+      ${noteHtml}
+    </div></div>`;
+}
+
+function renderBeranda(h){
+  return `
+    <header class="hero">
+      <span class="badge">${esc(CONFIG.regulasi)}</span>
+      <h1>${esc(h.judul)}</h1>
+      <p>${esc(h.desc)}</p>
+    </header>
+
+    <div class="aksi">
+      <a class="tombol utama" href="#kas-kelompok">Buka Kas Kelompok &rarr;</a>
+      <a class="tombol" href="#iuran-kelompok">Iuran Kelompok</a>
+      <a class="tombol" href="#simpan-pinjam">Simpan Pinjam</a>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div>
+          <span class="card-tag">Modul 1 • Aktif</span>
+          <strong>Kas Kelompok</strong>
+          <p>Pencatatan pemasukan &amp; pengeluaran kas KUB, spreadsheet rekap otomatis, grafik Looker Studio, dan survei kepuasan.</p>
+        </div>
+        <a class="card-link" href="#kas-kelompok">Buka Modul &rarr;</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="card-tag">Modul 2 • Aktif</span>
+          <strong>Iuran Kelompok</strong>
+          <p>Pencatatan iuran pokok, wajib, dan sukarela anggota KUB, rekap spreadsheet, grafik Looker Studio, dan survei kepuasan.</p>
+        </div>
+        <a class="card-link" href="#iuran-kelompok">Buka Modul &rarr;</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="card-tag">Modul 3 • Aktif</span>
+          <strong>Simpan Pinjam</strong>
+          <p>Administrasi simpanan, pinjaman, dan angsuran anggota KUB, rekap spreadsheet, grafik Looker Studio, dan survei kepuasan.</p>
+        </div>
+        <a class="card-link" href="#simpan-pinjam">Buka Modul &rarr;</a>
+      </div>
+    </div>
+
+    <div class="blok">
+      <h3>Alur Sistem Informasi Keuangan KUB</h3>
+      <div class="alur">
+        <span>1. Input Transaksi (Google Form)</span><b>&rarr;</b>
+        <span>2. Database &amp; Rekap Otomatis (Google Sheet)</span><b>&rarr;</b>
+        <span>3. Visualisasi Grafik (Looker Studio)</span><b>&rarr;</b>
+        <span>4. Evaluasi Tingkat Kepuasan</span>
+      </div>
+    </div>`;
+}
+
+function renderModul(h){
+  const namaModul = h.judul.replace(/^\d+\.\s*/, "");
+  let html = `
+    <header class="hero">
+      <span class="badge">${esc(CONFIG.regulasi)}</span>
+      <h1>${esc(h.judul)}</h1>
+      <p>${esc(h.desc)}</p>
+    </header>`;
+
+  if(h.aksi){
+    html += `<div class="aksi">` + h.aksi.map(a =>
+      a.url
+        ? `<a class="tombol${a.utama ? " utama" : ""}" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.label)}</a>`
+        : `<span class="tombol mati">${esc(a.label)} (URL belum diisi)</span>`
+    ).join("") + `</div>`;
+  }
+
+  /* 1. Google Form Modul */
+  html += renderFrame(
+    `Formulir ${namaModul} (Google Form)`,
+    h.formEmbed,
+    620,
+    "form",
+    `Masukkan tautan Google Form pada properti <code>formEmbed</code> di <code>CONFIG</code>.`
+  );
+
+  /* 2. Google Spreadsheet Modul */
+  html += renderFrame(
+    `Laporan & Rekap Data ${namaModul} (Google Spreadsheet)`,
+    h.sheetEmbed,
+    500,
+    "sheet",
+    `Di Google Sheet klik <code>File &rarr; Bagikan &rarr; Publikasikan ke web</code>, lalu tempel URL-nya ke <code>sheetEmbed</code>.`
+  );
+
+  /* 3. Looker Studio Modul */
+  html += renderFrame(
+    `Visualisasi Data ${namaModul} (Looker Studio)`,
+    h.lookerEmbed,
+    580,
+    "looker",
+    `Di Looker Studio klik <code>File / Bagikan &rarr; Sematkan laporan</code>, lalu tempel URL embed-nya ke <code>lookerEmbed</code>.`
+  );
+
+  /* 4, 5, 6. Tingkat Kepuasan (jika ada) */
+  if(h.kepuasan){
+    html += renderFrame(
+      `Formulir Tingkat Kepuasan ${namaModul} (Google Form)`,
+      h.kepuasan.formEmbed,
+      620,
+      "form"
+    );
+    html += renderFrame(
+      `Hasil Pengisian Tingkat Kepuasan ${namaModul} (Google Spreadsheet)`,
+      h.kepuasan.sheetEmbed,
+      500,
+      "sheet"
+    );
+    html += renderFrame(
+      `Visualisasi Tingkat Kepuasan ${namaModul} (Looker Studio)`,
+      h.kepuasan.lookerEmbed,
+      580,
+      "looker"
+    );
+  }
+
+  if(h.kolomStandar){
+    html += `<div class="blok"><h3>Struktur Kolom Database</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>No</th><th>Kolom / Atribut Data</th></tr></thead><tbody>` +
+      h.kolomStandar.map((k, i) => `<tr><td>${i + 1}</td><td>${esc(k)}</td></tr>`).join("") +
+      `</tbody></table></div></div>`;
+  }
+
+  return html;
+}
+
+function render(id){
+  const h = CONFIG.halaman.find(x => x.id === id) || CONFIG.halaman[0];
+  document.title = `${h.judul} | ${CONFIG.judulSistem}`;
+  side.querySelectorAll("a[data-id]").forEach(a => {
+    if(a.dataset.id === h.id) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  main.innerHTML = (h.id === "beranda") ? renderBeranda(h) : renderModul(h);
+  main.style.animation = "none";
+  void main.offsetWidth;
+  main.style.animation = "";
+  window.scrollTo(0, 0);
+  closeMenu();
+}
+
+function route(){ render(location.hash.slice(1) || CONFIG.halaman[0].id); }
+function closeMenu(){
+  document.body.classList.remove("buka");
+  $("#burger").setAttribute("aria-expanded", "false");
+}
+$("#burger").addEventListener("click", () => {
+  const open = document.body.classList.toggle("buka");
+  $("#burger").setAttribute("aria-expanded", open);
+});
+$("#scrim").addEventListener("click", closeMenu);
+window.addEventListener("hashchange", route);
+buildMenu();
+route();
+</script>
+</body>
+</html>
